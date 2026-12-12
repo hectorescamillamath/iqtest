@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil Cognitivo · Fortalezas y aspectos a fortalecer</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">◆</span> Perfil Cognitivo</div>
+  <nav>
+    <a href="index.html">Prueba</a>
+    <a href="docente.html">Panel docente</a>
+    <a href="manual.html">Manual</a>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- 1. Inicio -->
+  <section id="pantalla-inicio" class="pantalla activa">
+    <h1>Perfil de habilidades de razonamiento</h1>
+    <p class="lead">Una exploración breve de seis habilidades cognitivas, ajustada a la edad del participante, para identificar <strong>fortalezas</strong> y <strong>aspectos a fortalecer</strong>.</p>
+    <div class="aviso">
+      <strong>Importante:</strong> esta herramienta es <em>orientativa y pedagógica</em>. No es una prueba clínica de cociente intelectual, no tiene baremos oficiales y no sirve para diagnosticar ni etiquetar a nadie. Úsela para planear el trabajo en el aula.
+    </div>
+
+    <form id="form-datos" class="tarjeta">
+      <h2>Datos del participante</h2>
+      <div class="grid2">
+        <label>Código del estudiante (no use el nombre)
+          <input id="f-codigo" required maxlength="30" placeholder="Ej. 10A-07">
+        </label>
+        <label>Fecha de nacimiento
+          <input id="f-nacimiento" type="date" required>
+        </label>
+        <label>Grado / nivel
+          <select id="f-grado">
+            <option value="">— Seleccione —</option>
+            <option>3°</option><option>4°</option><option>5°</option>
+            <option>6°</option><option>7°</option><option>8°</option>
+            <option>9°</option><option>10°</option><option>11°</option>
+            <option>Universitario</option><option>Otro</option>
+          </select>
+        </label>
+        <label>Grupo / curso (opcional)
+          <input id="f-grupo" maxlength="30" placeholder="Ej. 1001">
+        </label>
+      </div>
+      <p id="edad-calculada" class="nota"></p>
+
+      <h2>Configuración de la sesión</h2>
+      <div class="grid2">
+        <label>Duración
+          <select id="f-duracion">
+            <option value="corta">Corta (≈ 20 min · 8 ítems por prueba)</option>
+            <option value="estandar" selected>Estándar (≈ 30 min · 12 ítems por prueba)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="f-voz"> Leer las instrucciones en voz alta</label>
+      </div>
+      <fieldset class="dominios">
+        <legend>Pruebas a aplicar</legend>
+        <div id="lista-dominios"></div>
+      </fieldset>
+      <button class="btn primario" type="submit">Comenzar</button>
+    </form>
+  </section>
+
+  <!-- 2. Instrucciones de cada prueba -->
+  <section id="pantalla-instrucciones" class="pantalla">
+    <div class="progreso"><div id="barra-progreso"></div></div>
+    <p class="etiqueta" id="instr-contador"></p>
+    <h1 id="instr-titulo"></h1>
+    <div id="instr-texto" class="tarjeta"></div>
+    <div class="acciones">
+      <button class="btn" id="btn-escuchar">🔊 Escuchar</button>
+      <button class="btn primario" id="btn-practica">Hacer un ejemplo</button>
+    </div>
+  </section>
+
+  <!-- 3. Ítem -->
+  <section id="pantalla-item" class="pantalla">
+    <div class="progreso"><div id="barra-progreso-item"></div></div>
+    <div class="cabecera-item">
+      <span class="etiqueta" id="item-dominio"></span>
+      <span class="etiqueta" id="item-contador"></span>
+    </div>
+    <div id="item-cuerpo"></div>
+    <div id="item-retro" class="retro"></div>
+  </section>
+
+  <!-- 4. Informe -->
+  <section id="pantalla-informe" class="pantalla">
+    <div id="informe"></div>
+  </section>
+
+</main>
+
+<footer class="pie">Perfil Cognitivo · herramienta pedagógica de uso libre · los datos se quedan en este navegador</footer>
+
+<script src="js/banco-verbal.js"></script>
+<script src="js/generadores.js"></script>
+<script src="js/dominios.js"></script>
+<script src="js/informe.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

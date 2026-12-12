@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel docente · Perfil Cognitivo</title>
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+  main{max-width:1200px}
+  .zona-carga{border:2px dashed var(--linea);border-radius:var(--radio);padding:1.4rem;text-align:center;background:#fff}
+  .zona-carga.sobre{border-color:var(--acento);background:var(--acento-claro)}
+  .tabla-scroll{overflow-x:auto}
+  td.nv{font-variant-numeric:tabular-nums;text-align:center;font-weight:600}
+  tr.fila-est{cursor:pointer} tr.fila-est:hover{background:var(--acento-claro)}
+  .kpis{display:flex;gap:1rem;flex-wrap:wrap}
+  .kpi{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:.7rem 1rem;min-width:150px}
+  .kpi b{display:block;font-size:1.6rem}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">◆</span> Perfil Cognitivo · Panel docente</div>
+  <nav><a href="index.html">Prueba</a><a href="docente.html">Panel docente</a><a href="manual.html">Manual</a></nav>
+</header>
+<main>
+  <section id="vista-grupo">
+    <h1>Resultados del grupo</h1>
+    <p class="lead">Cargue los archivos JSON que descargó al final de cada prueba, o los resultados guardados en este navegador. Nada sale de su computador.</p>
+
+    <div class="zona-carga" id="zona">
+      <p style="margin-top:0">Arrastre aquí los archivos <b>.json</b> o</p>
+      <div class="acciones" style="justify-content:center">
+        <label class="btn primario" style="display:inline-block">Elegir archivos<input type="file" id="archivos" accept=".json,application/json" multiple hidden></label>
+        <button class="btn" id="b-local">Cargar los guardados en este navegador</button>
+        <button class="btn" id="b-limpiar">Vaciar el panel</button>
+      </div>
+      <p class="nota" id="estado-carga"></p>
+    </div>
+
+    <div id="resultados" class="oculto">
+      <div class="kpis" id="kpis" style="margin:1.2rem 0"></div>
+
+      <div class="informe-grid">
+        <div class="tarjeta" style="text-align:center">
+          <h2 style="margin-top:0">Perfil promedio del grupo</h2>
+          <div id="radar-grupo"></div>
+          <p class="nota"><span style="color:#2a5d8f">━</span> Promedio del grupo &nbsp; <span style="color:#8a8f98">┅</span> Referencia para la edad promedio</p>
+        </div>
+        <div class="tarjeta">
+          <h2 style="margin-top:0">Resumen por habilidad</h2>
+          <div id="tabla-dominios"></div>
+          <div id="sugerencia-grupo" class="reco"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2 style="margin-top:0">Normas locales por edad</h2>
+        <p class="nota">Cuando una franja de edad tiene al menos <b>N</b> estudiantes, el panel calcula su promedio y desviación y ubica a cada estudiante con un <b>percentil local</b> (comparado con sus pares de su misma edad en sus grupos). Con el tiempo, estos datos le darán una referencia más confiable que la curva provisional.</p>
+        <label style="max-width:260px">Mínimo de estudiantes por franja (N)
+          <input type="number" id="min-n" value="10" min="3" max="100">
+        </label>
+        <div id="tabla-normas" class="tabla-scroll" style="margin-top:.8rem"></div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="informe-cab">
+          <h2 style="margin-top:0">Estudiantes</h2>
+          <div class="acciones" style="margin:0">
+            <label>Filtrar por grupo <select id="filtro-grupo"></select></label>
+            <button class="btn" id="b-csv">Exportar CSV</button>
+            <button class="btn" id="b-json">Exportar todo (JSON)</button>
+          </div>
+        </div>
+        <p class="nota">Haga clic en un estudiante para ver su informe individual. Valores: nivel 1–10; entre paréntesis, percentil local cuando la franja de edad tiene suficientes datos.</p>
+        <div id="tabla-est" class="tabla-scroll"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vista-individual" class="oculto">
+    <div class="acciones no-imprimir" style="margin-bottom:1rem">
+      <button class="btn" id="b-volver">← Volver al grupo</button>
+      <button class="btn primario" onclick="window.print()">Imprimir / guardar PDF</button>
+    </div>
+    <div id="informe-ind"></div>
+  </section>
+</main>
+<footer class="pie">Perfil Cognitivo · los datos se procesan solo en este navegador</footer>
+
+<script src="js/banco-verbal.js"></script>
+<script src="js/generadores.js"></script>
+<script src="js/dominios.js"></script>
+<script src="js/informe.js"></script>
+<script src="js/docente.js"></script>
+</body>
+</html>

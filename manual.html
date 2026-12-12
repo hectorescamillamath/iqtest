@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · Perfil Cognitivo</title>
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+  main{max-width:820px}
+  .manual h2{margin-top:2rem;border-bottom:1px solid var(--linea);padding-bottom:.3rem}
+  .manual li{margin:.3rem 0}
+  .indice{columns:2;font-size:.95rem}
+  @media(max-width:700px){.indice{columns:1}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">◆</span> Perfil Cognitivo · Manual</div>
+  <nav><a href="index.html">Prueba</a><a href="docente.html">Panel docente</a><a href="manual.html">Manual</a></nav>
+</header>
+<main class="manual">
+  <h1>Manual de uso</h1>
+  <p class="lead">Guía para docentes que quieren usar la herramienta con sus estudiantes.</p>
+  <ul class="indice">
+    <li><a href="#que">Qué es y qué no es</a></li>
+    <li><a href="#pruebas">Las seis pruebas</a></li>
+    <li><a href="#edad">Cómo se tiene en cuenta la edad</a></li>
+    <li><a href="#aplicar">Cómo aplicarla</a></li>
+    <li><a href="#leer">Cómo leer el informe</a></li>
+    <li><a href="#panel">Panel docente y normas locales</a></li>
+    <li><a href="#etica">Cuidados éticos</a></li>
+    <li><a href="#ampliar">Cómo ampliarla</a></li>
+  </ul>
+
+  <h2 id="que">Qué es y qué no es</h2>
+  <p>Es una exploración breve, inspirada en las áreas que suelen evaluar las pruebas de inteligencia (razonamiento fluido, verbal, numérico, visoespacial, memoria de trabajo y velocidad), pensada para <b>orientar el trabajo pedagógico</b>. Todos los ítems son originales y la mayoría se generan al azar en cada aplicación.</p>
+  <div class="aviso"><b>No es</b> una prueba de cociente intelectual: no está estandarizada, no tiene baremos nacionales y por eso no muestra un número de CI. No sirve para diagnosticar, clasificar ni etiquetar estudiantes.</div>
+
+  <h2 id="pruebas">Las seis pruebas</h2>
+  <table>
+    <thead><tr><th>Prueba</th><th>Qué pide</th><th>Formato</th></tr></thead>
+    <tbody>
+      <tr><td><b>Razonamiento abstracto</b></td><td>Completar un cuadro de 3 × 3 descubriendo las reglas que cambian forma, cantidad, relleno y tamaño.</td><td>Adaptativa, 6 opciones</td></tr>
+      <tr><td><b>Razonamiento numérico</b></td><td>Encontrar el número que sigue en una secuencia (aritmética, geométrica, intercalada, de diferencias…).</td><td>Adaptativa, 5 opciones</td></tr>
+      <tr><td><b>Razonamiento verbal</b></td><td>Analogías, palabra intrusa, sinónimos y contrarios.</td><td>Adaptativa, 4 opciones</td></tr>
+      <tr><td><b>Visoespacial</b></td><td>Reconocer cuál opción es la figura modelo girada (y no reflejada).</td><td>Adaptativa, 4–5 opciones</td></tr>
+      <tr><td><b>Memoria de trabajo</b></td><td>Repetir listas de dígitos en el mismo orden y al revés.</td><td>Listas crecientes, 2 intentos por largo</td></tr>
+      <tr><td><b>Velocidad</b></td><td>Decidir si dos grupos de símbolos son iguales o diferentes durante 60 s.</td><td>Cronometrada</td></tr>
+    </tbody>
+  </table>
+  <p>Cada prueba empieza con un ejemplo de práctica con retroalimentación. Durante la prueba real no se dice si la respuesta fue correcta.</p>
+
+  <h2 id="edad">Cómo se tiene en cuenta la edad</h2>
+  <ol>
+    <li><b>Punto de partida.</b> La edad (calculada desde la fecha de nacimiento) define el nivel inicial de dificultad en las pruebas de razonamiento.</li>
+    <li><b>Ajuste adaptativo.</b> Si acierta, el siguiente ítem es un nivel más difícil; si falla, uno más fácil. Así cada estudiante trabaja cerca de su propio límite y la prueba no resulta ni aburrida ni frustrante.</li>
+    <li><b>Nivel estimado (1–10).</b> Se calcula con los últimos dos tercios de los ítems: el nivel promedio en que estuvo trabajando, corregido por su proporción de aciertos.</li>
+    <li><b>Referencia por edad.</b> El nivel se compara con una <i>curva provisional</i> (por ejemplo, 3 a los 8 años, 5 a los 12, 7 desde los 16). Esta curva es una aproximación del autor de la herramienta, no un baremo. Por eso conviene construir <a href="#panel">normas locales</a>.</li>
+  </ol>
+
+  <h2 id="aplicar">Cómo aplicarla</h2>
+  <ul>
+    <li>Use un computador o tableta con teclado, en un lugar tranquilo. La versión estándar toma unos 30 minutos; la corta, unos 20.</li>
+    <li>Asigne a cada estudiante un <b>código</b> (por ejemplo, 1001-07). No escriba nombres.</li>
+    <li>Explique que no es un examen con nota: «queremos conocer cómo piensas para ayudarte mejor».</li>
+    <li>Para los más pequeños o con dificultades lectoras, active <i>Leer las instrucciones en voz alta</i>.</li>
+    <li>Al final, pulse <b>Descargar resultados (JSON)</b> y guarde el archivo. Los resultados también quedan guardados en el navegador de ese equipo.</li>
+    <li>Puede aplicar solo algunas pruebas desmarcando las demás.</li>
+  </ul>
+
+  <h2 id="leer">Cómo leer el informe</h2>
+  <p>El informe tiene dos lecturas complementarias:</p>
+  <ul>
+    <li><b>Frente a su edad:</b> compara cada nivel con la referencia provisional. «Por debajo de lo esperado» significa al menos 1,5 niveles por debajo.</li>
+    <li><b>En su perfil:</b> compara cada habilidad con el promedio del mismo estudiante. Una diferencia de al menos 1 nivel marca una <i>fortaleza relativa</i> o un <i>aspecto a fortalecer</i>. Esta lectura es la más útil para planear: todos los estudiantes tienen fortalezas relativas, incluso los de desempeño bajo.</li>
+  </ul>
+  <p>El informe incluye sugerencias concretas para el aula y alertas cuando el estudiante respondió demasiado rápido (posible azar) o cometió muchos errores en velocidad.</p>
+
+  <h2 id="panel">Panel docente y normas locales</h2>
+  <p>En el <a href="docente.html">panel docente</a> puede cargar los JSON de todo un curso (o los guardados en ese navegador) para ver:</p>
+  <ul>
+    <li>El perfil promedio del grupo y la habilidad prioritaria para trabajar en clase.</li>
+    <li>Una tabla de estudiantes con niveles coloreados (rojo: bajo la referencia de su edad; verde: sobre ella).</li>
+    <li><b>Normas locales:</b> promedio y desviación por edad. Cuando una edad reúne el mínimo de estudiantes que usted elija (por defecto 10), aparece el <b>percentil local</b> de cada uno.</li>
+    <li>Exportación a CSV (se abre en Excel) para cruzar con calificaciones o llevarlo a su análisis estadístico.</li>
+  </ul>
+
+  <h2 id="etica">Cuidados éticos</h2>
+  <ul>
+    <li>Pida el consentimiento de los acudientes si va a usar los resultados más allá del aula.</li>
+    <li>No comunique los niveles como «inteligencia»; hable de habilidades que se pueden desarrollar.</li>
+    <li>Un resultado bajo puede deberse al cansancio, la ansiedad o poca familiaridad con la tarea. Repita la aplicación antes de concluir.</li>
+    <li>Ante sospecha de necesidades educativas especiales, remita a orientación escolar o a un profesional.</li>
+    <li>La herramienta no envía datos a ningún servidor.</li>
+  </ul>
+
+  <h2 id="ampliar">Cómo ampliarla</h2>
+  <ul>
+    <li><b>Más ítems verbales:</b> agregue objetos al archivo <code>js/banco-verbal.js</code> con nivel, tipo, enunciado, opciones e índice de la correcta.</li>
+    <li><b>Ajustar la curva de edad:</b> cuando tenga normas locales sólidas, edite <code>CURVA_EDAD</code> en <code>js/dominios.js</code>.</li>
+    <li><b>Recomendaciones:</b> están en <code>RECOMENDACIONES</code>, en el mismo archivo.</li>
+  </ul>
+</main>
+<footer class="pie">Perfil Cognitivo · herramienta pedagógica de uso libre</footer>
+</body>
+</html>
