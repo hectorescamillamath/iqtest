@@ -32,7 +32,7 @@ const DOMINIOS = [
   },
   {
     id: "velocidad", nombre: "Velocidad de procesamiento", corto: "Velocidad", color: "#5f6b7a", modo: "velocidad",
-    instrucciones: "Verás dos grupos de símbolos. Decide lo más rápido que puedas, sin equivocarte, si son IGUALES o DIFERENTES. Puedes usar los botones o las teclas F (iguales) y J (diferentes). Tienes 60 segundos.",
+    instrucciones: "Verás dos grupos de símbolos. Decide lo más rápido que puedas, sin equivocarte, si son IGUALES o DIFERENTES. Puedes usar los botones o las flechas del teclado: ← (izquierda) = iguales, → (derecha) = diferentes. Tienes 60 segundos.",
     describe: "Rapidez y precisión para procesar información visual sencilla."
   }
 ];

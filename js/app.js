@@ -39,17 +39,33 @@ $("#f-nacimiento").addEventListener("change", () => {
   $("#edad-calculada").textContent = e > 0 ? `Edad: ${Math.floor(e)} años y ${Math.floor((e % 1) * 12)} meses. La prueba empezará en un nivel acorde a esta edad y se ajustará según sus respuestas.` : "Revise la fecha.";
 });
 
+$("#f-grado").addEventListener("change", () => {
+  const uni = ["Pregrado", "Posgrado"].includes($("#f-grado").value);
+  $("#campo-area").hidden = !uni; $("#f-area").required = uni;
+  if (!uni) $("#f-area").value = "";
+});
+
+let relojTimer = null;
+function iniciarReloj() {
+  const el = $("#reloj-sesion"); el.hidden = false;
+  const t0 = Date.now();
+  const pinta = () => { const s = Math.floor((Date.now() - t0) / 1000); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  pinta(); relojTimer = setInterval(pinta, 1000);
+}
+function detenerReloj() { clearInterval(relojTimer); $("#reloj-sesion").hidden = true; }
+
 $("#form-datos").addEventListener("submit", ev => {
   ev.preventDefault();
   const edad = edadDesde($("#f-nacimiento").value);
   if (!(edad >= 6 && edad < 100)) { alertaSuave("La herramienta está pensada para participantes desde los 6 años. Revise la fecha de nacimiento."); return; }
   const doms = [...document.querySelectorAll("#lista-dominios input:checked")].map(i => i.value);
   if (!doms.length) { alertaSuave("Seleccione al menos una prueba."); return; }
-  E.participante = { codigo: $("#f-codigo").value.trim(), edad: +edad.toFixed(3), grado: $("#f-grado").value, grupo: $("#f-grupo").value.trim() };
+  E.participante = { codigo: $("#f-codigo").value.trim(), edad: +edad.toFixed(3), grado: $("#f-grado").value, area: $("#f-area").value, grupo: $("#f-grupo").value.trim() };
   E.config = { items: $("#f-duracion").value === "corta" ? 8 : 12, voz: $("#f-voz").checked, duracion: $("#f-duracion").value };
   E.cola = DOMINIOS.filter(d => doms.includes(d.id));
   E.idx = 0; E.dominios = {}; Verbal.reiniciar();
   E.inicio = new Date().toISOString();
+  if ($("#f-reloj").checked) iniciarReloj();
   instrucciones();
 });
 function alertaSuave(msg) { $("#edad-calculada").innerHTML = `<span style="color:var(--mal)">${msg}</span>`; }
@@ -222,7 +238,7 @@ async function pruebaVelocidad(d) {
     const r = await parVelocidad(d, `Ejemplo ${i + 1} de 4`, true);
     if (r === null) break;
   }
-  await pantallaMensaje(d, "¡Muy bien!", "Ahora tendrás 60 segundos. Responde lo más rápido que puedas, sin equivocarte. Teclas: F = iguales, J = diferentes.", "Comenzar");
+  await pantallaMensaje(d, "¡Muy bien!", "Ahora tendrás 60 segundos. Responde lo más rápido que puedas, sin equivocarte. Flechas: ← = iguales, → = diferentes.", "Comenzar");
   let aciertos = 0, errores = 0;
   const fin = performance.now() + 60000;
   const tick = setInterval(() => {
@@ -250,7 +266,7 @@ function parVelocidad(d, etiqueta, practica, fin) {
     $("#item-cuerpo").innerHTML = `
       ${practica ? "" : `<div class="reloj" id="reloj">${Math.ceil((fin - performance.now()) / 1000)} s</div>`}
       <div class="par"><span>${esc(p.a)}</span><span>${esc(p.b)}</span></div>
-      <div class="botones-vel"><button class="btn" id="b-ig">Iguales (F)</button><button class="btn" id="b-di">Diferentes (J)</button></div>`;
+      <div class="botones-vel"><button class="btn" id="b-ig">← Iguales</button><button class="btn" id="b-di">Diferentes →</button></div>`;
     mostrar("pantalla-item");
     let hecho = false, timer = null;
     const responder = async iguales => {
@@ -264,7 +280,7 @@ function parVelocidad(d, etiqueta, practica, fin) {
       }
       res(ok);
     };
-    const tecla = ev => { const k = ev.key.toLowerCase(); if (k === "f") responder(true); if (k === "j") responder(false); };
+    const tecla = ev => { if (ev.key === "ArrowLeft") { ev.preventDefault(); responder(true); } if (ev.key === "ArrowRight") { ev.preventDefault(); responder(false); } };
     document.addEventListener("keydown", tecla);
     $("#b-ig").onclick = () => responder(true);
     $("#b-di").onclick = () => responder(false);
@@ -280,11 +296,12 @@ function siguienteDominio() {
 }
 
 function finalizar() {
-  progreso();
+  progreso(); detenerReloj();
   const R = {
     herramienta: "Perfil Cognitivo", version: VERSION,
     fecha: new Date().toISOString(), inicio: E.inicio,
     participante: E.participante, config: { items: E.config.items, duracion: E.config.duracion },
+    minutos: +((Date.now() - new Date(E.inicio)) / 60000).toFixed(1),
     dominios: E.dominios
   };
   guardarLocal(R);
@@ -298,7 +315,7 @@ function finalizar() {
   mostrar("pantalla-informe");
   $("#b-descargar").onclick = () => descargarJSON(R);
   $("#b-imprimir").onclick = () => window.print();
-  $("#b-nueva").onclick = () => { $("#form-datos").reset(); $("#edad-calculada").textContent = ""; mostrar("pantalla-inicio"); };
+  $("#b-nueva").onclick = () => { $("#form-datos").reset(); $("#campo-area").hidden = true; $("#edad-calculada").textContent = ""; mostrar("pantalla-inicio"); };
 }
 
 function guardarLocal(R) {

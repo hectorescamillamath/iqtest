@@ -47,6 +47,11 @@ fieldset.dominios legend{padding:0 .4rem;color:var(--suave);font-size:.92rem}
 .retro{min-height:2rem;margin-top:1rem;font-weight:600}
 .retro.ok{color:var(--ok)} .retro.mal{color:var(--mal)}
 
+#reloj-sesion{position:fixed;right:14px;bottom:12px;font-size:.8rem;color:var(--suave);opacity:.55;font-variant-numeric:tabular-nums;background:var(--papel);border:1px solid var(--linea);border-radius:99px;padding:.15rem .6rem;pointer-events:none}
+.ci{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.ci .valor{font-size:2.6rem;font-weight:700;color:var(--acento);line-height:1}
+.ci .rango{font-size:.95rem;color:var(--suave)}
+@media print{#reloj-sesion{display:none}}
 /* Opciones */
 .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.7rem}
 .opciones.texto{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
@@ -93,7 +98,7 @@ table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{border-bottom:1px solid var(--linea);padding:.45rem .5rem;text-align:left;vertical-align:top}
 th{color:var(--suave);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.chip{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.8rem;font-weight:600;line-height:1.35}
 .chip.alta{background:#e2f1e7;color:var(--ok)}
 .chip.media{background:#eceef1;color:var(--suave)}
 .chip.baja{background:#f8e6e1;color:var(--mal)}

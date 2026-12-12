@@ -119,23 +119,23 @@ function pintar(soloTabla) {
     <p class="nota">✓ = franja con datos suficientes para calcular percentiles locales.</p>`;
 
   // Estudiantes
-  $("#tabla-est").innerHTML = `<table><thead><tr><th>Código</th><th>Edad</th><th>Grado</th><th>Grupo</th>${usados.map(d => `<th style="color:${d.color}">${d.corto}</th>`).join("")}<th>Fortaleza</th><th>A fortalecer</th></tr></thead><tbody>${vis.map((R) => {
+  $("#tabla-est").innerHTML = `<table><thead><tr><th>Código</th><th>Edad</th><th>Grado</th><th>Área</th><th>Grupo</th>${usados.map(d => `<th style="color:${d.color}">${d.corto}</th>`).join("")}<th>CI est.</th><th>Fortaleza</th><th>A fortalecer</th></tr></thead><tbody>${vis.map((R) => {
     const { filas } = clasificar(R);
     const f = filas.filter(x => x.relativo[0] === "alta").map(x => x.d.corto).join(", ") || "—";
     const b = filas.filter(x => x.relativo[0] === "baja" || (x.vsEdad[0] === "baja" && x.relativo[0] !== "alta")).map(x => x.d.corto).join(", ") || "—";
-    return `<tr class="fila-est" data-i="${DATOS.indexOf(R)}"><td><b>${esc(R.participante.codigo)}</b></td><td class="num">${R.participante.edad.toFixed(1)}</td><td>${esc(R.participante.grado)}</td><td>${esc(R.participante.grupo)}</td>${usados.map(d => {
+    return `<tr class="fila-est" data-i="${DATOS.indexOf(R)}"><td><b>${esc(R.participante.codigo)}</b></td><td class="num">${R.participante.edad.toFixed(1)}</td><td>${esc(R.participante.grado)}</td><td>${esc(R.participante.area)}</td><td>${esc(R.participante.grupo)}</td>${usados.map(d => {
       const r = R.dominios[d.id]; if (!r) return `<td class="nv">—</td>`;
       const dif = r.nivel - nivelEsperado(R.participante.edad);
       const col = dif <= -1.5 ? "var(--mal)" : dif >= 1.5 ? "var(--ok)" : "var(--tinta)";
       const p = percentil(R, d.id, N);
       return `<td class="nv" style="color:${col}">${r.nivel.toFixed(1)}${p !== null ? `<br><span class="nota">(P${p})</span>` : ""}</td>`;
-    }).join("")}<td>${f}</td><td>${b}</td></tr>`;
+    }).join("")}<td class="nv">${(() => { const e = estimarCI(R, N[franja(R.participante.edad)]); return e ? `${e.ci}<br><span class="nota">${e.min}–${e.max}</span>` : "—"; })()}</td><td>${f}</td><td>${b}</td></tr>`;
   }).join("")}</tbody></table>`;
   document.querySelectorAll(".fila-est").forEach(tr => tr.onclick = () => verIndividual(DATOS[+tr.dataset.i]));
 }
 
 function verIndividual(R) {
-  $("#informe-ind").innerHTML = construirInforme(R);
+  $("#informe-ind").innerHTML = construirInforme(R, normas()[franja(R.participante.edad)]);
   $("#vista-grupo").classList.add("oculto");
   $("#vista-individual").classList.remove("oculto");
   window.scrollTo(0, 0);
@@ -149,14 +149,16 @@ function descargar(nombre, contenido, tipo) {
 }
 $("#b-csv").onclick = () => {
   const N = normas();
-  const cab = ["codigo", "edad", "franja", "grado", "grupo", "fecha"].concat(...IDS.map(id => [`${id}_nivel`, `${id}_ref_edad`, `${id}_percentil_local`]));
+  const cab = ["codigo", "edad", "franja", "nivel", "area", "grupo", "fecha", "minutos"].concat(...IDS.map(id => [`${id}_nivel`, `${id}_ref_edad`, `${id}_percentil_local`]), ["ci_estimado", "ci_min", "ci_max", "ci_base"]);
   const filas = DATOS.map(R => {
     const p = R.participante;
-    const base = [p.codigo, p.edad.toFixed(2), franja(p.edad), p.grado, p.grupo, R.fecha.slice(0, 10)];
+    const base = [p.codigo, p.edad.toFixed(2), franja(p.edad), p.grado, p.area, p.grupo, R.fecha.slice(0, 10), R.minutos ?? ""];
     IDS.forEach(id => {
       const r = R.dominios[id];
       base.push(r ? r.nivel : "", r ? nivelEsperado(p.edad).toFixed(1) : "", r ? (percentil(R, id, N) ?? "") : "");
     });
+    const e = estimarCI(R, N[franja(p.edad)]);
+    base.push(e ? e.ci : "", e ? e.min : "", e ? e.max : "", e ? e.base : "");
     return base;
   });
   const csv = [cab].concat(filas).map(f => f.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");

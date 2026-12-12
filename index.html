@@ -16,6 +16,7 @@
   </nav>
 </header>
 
+<div id="reloj-sesion" hidden></div>
 <main id="app">
 
   <!-- 1. Inicio -->
@@ -41,7 +42,20 @@
             <option>3°</option><option>4°</option><option>5°</option>
             <option>6°</option><option>7°</option><option>8°</option>
             <option>9°</option><option>10°</option><option>11°</option>
-            <option>Universitario</option><option>Otro</option>
+            <option value="Pregrado">Universitario (pregrado)</option><option>Posgrado</option><option>Otro</option>
+          </select>
+        </label>
+        <label id="campo-area" hidden>Área de formación
+          <select id="f-area">
+            <option value="">— Seleccione —</option>
+            <option>Artes y humanidades</option>
+            <option>Ciencias naturales y exactas</option>
+            <option>Ingeniería y tecnología</option>
+            <option>Ciencias sociales</option>
+            <option>Ciencias de la salud</option>
+            <option>Educación</option>
+            <option>Ciencias económicas y administrativas</option>
+            <option>Otra</option>
           </select>
         </label>
         <label>Grupo / curso (opcional)
@@ -59,6 +73,7 @@
           </select>
         </label>
         <label class="check"><input type="checkbox" id="f-voz"> Leer las instrucciones en voz alta</label>
+        <label class="check"><input type="checkbox" id="f-reloj"> Mostrar el tiempo transcurrido en una esquina <span class="nota">(no recomendado: puede apurar al estudiante; el tiempo total siempre aparece en el informe)</span></label>
       </div>
       <fieldset class="dominios">
         <legend>Pruebas a aplicar</legend>

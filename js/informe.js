@@ -47,7 +47,7 @@ function alertasValidez(R) {
   return al;
 }
 
-function construirInforme(R) {
+function construirInforme(R, normasEdad) {
   const { filas, media } = clasificar(R);
   const p = R.participante;
   const anios = Math.floor(p.edad), meses = Math.round((p.edad - anios) * 12);
@@ -93,8 +93,8 @@ function construirInforme(R) {
     </div>
     <div class="ficha">
       Código: <b>${esc(p.codigo)}</b><br>
-      Edad: <b>${anios} años ${meses} meses</b>${p.grado ? ` · Grado: <b>${esc(p.grado)}</b>` : ""}${p.grupo ? ` · Grupo: <b>${esc(p.grupo)}</b>` : ""}<br>
-      Fecha: <b>${new Date(R.fecha).toLocaleDateString("es-CO")}</b>
+      Edad: <b>${anios} años ${meses} meses</b>${p.grado ? ` · Nivel: <b>${esc(p.grado)}</b>` : ""}${p.area ? ` · Área: <b>${esc(p.area)}</b>` : ""}${p.grupo ? ` · Grupo: <b>${esc(p.grupo)}</b>` : ""}<br>
+      Fecha: <b>${new Date(R.fecha).toLocaleDateString("es-CO")}</b>${R.minutos ? ` · Duración: <b>${Math.round(R.minutos)} min</b>` : ""}
     </div>
   </div>
   ${alertas.map(a => `<div class="aviso" style="margin:.6rem 0">⚠ ${a}</div>`).join("")}
@@ -123,8 +123,62 @@ function construirInforme(R) {
     ${recos}
     ${aprov ? `<h3>Cómo aprovechar sus fortalezas</h3><ul>${aprov}</ul>` : ""}
   </div>
+  ${bloqueCI(R, normasEdad)}
   <div class="aviso">
     Este perfil es una <b>fotografía de un momento</b>: influyen el cansancio, la motivación y la familiaridad con este tipo de tareas. Los niveles se comparan con una referencia provisional, no con baremos estandarizados. No equivale a un CI ni sustituye una evaluación psicológica profesional. Cuando haya dudas sobre necesidades educativas especiales, remita a orientación escolar.
+  </div>`;
+}
+
+
+// ---------- Estimado de CI (orientativo) ----------
+// Ponderación tomada de la composición usual del CI total de las escalas Wechsler (WISC-V):
+// 7 subpruebas → comprensión verbal 2, razonamiento fluido 2 (aquí: abstracto + numérico),
+// visoespacial 1, memoria de trabajo 1, velocidad de procesamiento 1.
+const PESOS_CI = { verbal: 2, abstracto: 1, numerico: 1, espacial: 1, memoria: 1, velocidad: 1 };
+const DE_PROVISIONAL = 1.5;   // desviación típica supuesta del nivel dentro de una misma edad
+const R_MEDIA = 0.45;         // correlación media supuesta entre pruebas (para escalar el compuesto)
+
+function estimarCI(R, normasEdad) {
+  const ids = Object.keys(PESOS_CI).filter(id => R.dominios[id]);
+  if (ids.length < 4) return null;
+  let local = true;
+  const z = ids.map(id => {
+    const nf = normasEdad && normasEdad[id];
+    let v;
+    if (nf && nf.ok) v = (R.dominios[id].nivel - nf.m) / nf.s;
+    else { local = false; v = (R.dominios[id].nivel - nivelEsperado(R.participante.edad)) / DE_PROVISIONAL; }
+    return U.clamp(v, -3, 3);
+  });
+  const w = ids.map(id => PESOS_CI[id]);
+  const num = z.reduce((s, zi, i) => s + w[i] * zi, 0);
+  let den = 0;
+  for (let i = 0; i < w.length; i++) for (let j = 0; j < w.length; j++) den += w[i] * w[j] * (i === j ? 1 : R_MEDIA);
+  const zc = num / Math.sqrt(den);
+  const ci = Math.round(U.clamp(100 + 15 * zc, 55, 145));
+  const margen = (local ? 9 : 12) + (ids.length < 6 ? 3 : 0);
+  return { ci, min: Math.max(40, ci - margen), max: Math.min(160, ci + margen), base: local ? "normas locales" : "referencia provisional", completo: ids.length === 6, n: ids.length };
+}
+function categoriaCI(ci) {
+  if (ci >= 130) return "Muy superior al promedio";
+  if (ci >= 120) return "Superior al promedio";
+  if (ci >= 110) return "Promedio alto";
+  if (ci >= 90) return "Promedio";
+  if (ci >= 80) return "Promedio bajo";
+  return "Por debajo del promedio (requiere confirmación profesional)";
+}
+function bloqueCI(R, normasEdad) {
+  const e = estimarCI(R, normasEdad);
+  if (!e) return `<div class="tarjeta"><h2 style="margin-top:0">Estimado de cociente intelectual</h2><p class="nota">Se necesitan al menos cuatro pruebas para calcular un estimado.</p></div>`;
+  const dudoso = alertasValidez(R).length > 0;
+  return `<div class="tarjeta">
+    <h2 style="margin-top:0">Estimado de cociente intelectual (orientativo)</h2>
+    <div class="ci">
+      <div><div class="valor">≈ ${e.ci}</div><div class="rango">Rango probable: ${e.min} – ${e.max}</div></div>
+      <div><span class="chip media" style="font-size:.9rem">${categoriaCI(e.ci)}</span><br>
+      <span class="nota">Escala de media 100 y desviación 15 · calculado con ${e.base}${e.completo ? "" : ` · solo ${e.n} de 6 pruebas`}</span></div>
+    </div>
+    ${dudoso ? `<p class="nota" style="color:var(--mal)">Hay alertas de validez en esta aplicación: el estimado es poco confiable.</p>` : ""}
+    <p class="nota" style="margin-bottom:0">Se combina el nivel de cada prueba frente a su edad con la ponderación usual del CI total de las escalas Wechsler (verbal ×2; abstracto, numérico, visoespacial, memoria y velocidad ×1). Es una aproximación: esta herramienta no está estandarizada, por lo que el número puede alejarse varios puntos del que daría una prueba clínica. No lo use para clasificar ni lo comunique al estudiante como su «CI».</p>
   </div>`;
 }
 
